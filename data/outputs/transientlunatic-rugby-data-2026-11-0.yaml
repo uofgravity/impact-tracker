@@ -1,0 +1,18 @@
+id: transientlunatic-rugby-data-2026-11-0
+type: software
+title: 'transientlunatic/Rugby-Data: 2026.11.0'
+description: November 2026 release
+authors:
+- Williams, Daniel
+group_authors:
+- id: daniel-williams
+created: '2026-11-19'
+tags: []
+links:
+  doi: 10.5281/zenodo.24369284
+  repo: https://github.com/transientlunatic/rugby-data
+sources:
+- zenodo
+- altmetric
+- github_stats
+- github_releases

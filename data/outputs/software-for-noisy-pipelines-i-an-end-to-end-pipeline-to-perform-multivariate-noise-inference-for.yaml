@@ -1,0 +1,19 @@
+id: software-for-noisy-pipelines-i-an-end-to-end-pipeline-to-perform-multivariate-noise-inference-for
+type: software
+title: 'Software for Noisy Pipelines I: An end-to-end pipeline to perform multivariate noise inference
+  for LISA'
+authors:
+- Burke, Ollie
+- Bayley, Joseph
+- Hoy, Charlie
+- Nuttall, Laura K.
+group_authors:
+- id: joe-bayley
+- id: ollie-burke
+created: '2026-10-20'
+tags: []
+links:
+  doi: 10.5281/zenodo.23504464
+sources:
+- zenodo
+- altmetric

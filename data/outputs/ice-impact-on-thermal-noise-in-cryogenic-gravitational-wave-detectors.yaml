@@ -1,0 +1,28 @@
+id: ice-impact-on-thermal-noise-in-cryogenic-gravitational-wave-detectors
+type: publication
+title: Ice impact on thermal noise in cryogenic gravitational-wave detectors
+authors:
+- Iandolo, Guido Alex
+- Amato, Alex
+- Bulten, Henk Jan
+- Hild, Stefan
+- Huysmans, Pascal
+- Laeven, Paul
+- Massaro, Luca
+- Murray, Peter G.
+- Tait, Simon C.
+- Wöhler, Janis
+- et al.
+group_authors:
+- id: iain-martin
+created: '2026-09-04'
+tags: []
+links:
+  doi: 10.1103/k28k-5yn3
+  inspire: '3199969'
+sources:
+- inspire_citations
+- altmetric
+publication:
+  journal: Phys.Rev.D
+  year: 2026

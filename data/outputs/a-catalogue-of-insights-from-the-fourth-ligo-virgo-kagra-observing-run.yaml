@@ -1,0 +1,23 @@
+id: a-catalogue-of-insights-from-the-fourth-ligo-virgo-kagra-observing-run
+type: publication
+title: A catalogue of insights from the fourth LIGO-Virgo-KAGRA observing run
+authors:
+- Berry, Christopher P.L.
+- Williams, Daniel
+group_authors:
+- id: daniel-williams
+created: '2026-09-03'
+tags:
+- astro-ph.HE
+- gr-qc
+links:
+  doi: 10.1038/s41550-026-03011-4
+  inspire: '3199621'
+  homepage: https://arxiv.org/abs/2609.03859
+sources:
+- inspire_citations
+- altmetric
+publication:
+  journal: Nature Astron.
+  arxiv: '2609.03859'
+  year: 2026

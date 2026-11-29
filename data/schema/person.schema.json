@@ -40,7 +40,13 @@
       "properties": {
         "website": { "type": "string", "format": "uri" },
         "github": { "type": "string", "format": "uri" },
-        "inspire": { "type": "string", "description": "INSPIRE-HEP author profile id/BAI" }
+        "inspire": {
+          "description": "INSPIRE-HEP author id (BAI), e.g. J.Smith.1. A list if INSPIRE has split their papers between several profiles.",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+          ]
+        }
       }
     }
   }

@@ -1,0 +1,100 @@
+name: Discover and update outputs
+
+on:
+  schedule:
+    # Every Wednesday at 06:00 UTC.
+    - cron: "0 6 * * 3"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Only discover outputs dated on or after this (YYYY-MM-DD, optional)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: discover-outputs
+
+env:
+  BRANCH: bot/discover-outputs
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # Never overwrite a pull request that may have been edited by hand.
+      - name: Check for an open pull request
+        id: open
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          count=$(gh pr list --head "$BRANCH" --state open --json number --jq length)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" != "0" ]; then
+            echo "A pull request from $BRANCH is still open; merge or close it to search again." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.open.outputs.count == '0'
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+        if: steps.open.outputs.count == '0'
+
+      - name: Update published details
+        if: steps.open.outputs.count == '0'
+        env:
+          ADS_TOKEN: ${{ secrets.ADS_TOKEN }}
+        run: python scripts/update_publications.py --summary "$RUNNER_TEMP/updated.md"
+
+      - name: Tag group authors on tracked outputs
+        if: steps.open.outputs.count == '0'
+        env:
+          ADS_TOKEN: ${{ secrets.ADS_TOKEN }}
+        run: python scripts/detect_group_authors.py --write --summary "$RUNNER_TEMP/authors.md"
+
+      - name: Discover new outputs
+        if: steps.open.outputs.count == '0'
+        env:
+          SINCE: ${{ inputs.since }}
+        run: python scripts/discover_outputs.py --summary "$RUNNER_TEMP/discovered.md" ${SINCE:+--since "$SINCE"}
+
+      # Pull requests opened with GITHUB_TOKEN don't trigger validate.yml,
+      # so check the data here.
+      - name: Validate
+        if: steps.open.outputs.count == '0'
+        run: python scripts/validate_outputs.py
+
+      - name: Open a pull request
+        if: steps.open.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat "$RUNNER_TEMP/updated.md" "$RUNNER_TEMP/authors.md" "$RUNNER_TEMP/discovered.md" > "$RUNNER_TEMP/body.md"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          git add data/outputs
+          if git diff --cached --quiet; then
+            echo "No changes to propose."
+            exit 0
+          fi
+          # GitHub limits pull request bodies to 65536 characters.
+          if [ "$(wc -c < "$RUNNER_TEMP/body.md")" -gt 60000 ]; then
+            head -c 60000 "$RUNNER_TEMP/body.md" | head -n -1 > "$RUNNER_TEMP/short.md"
+            printf '\n\n_Truncated: the full report is in the workflow run summary._\n' >> "$RUNNER_TEMP/short.md"
+            mv "$RUNNER_TEMP/short.md" "$RUNNER_TEMP/body.md"
+          fi
+          git config user.name "impact-tracker-bot"
+          git config user.email "actions@github.com"
+          git checkout -b "$BRANCH"
+          git commit -m "Add and update research outputs"
+          # Only reached with no open pull request, so any old branch is spent.
+          git push --force origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "New and updated research outputs" --body-file "$RUNNER_TEMP/body.md"

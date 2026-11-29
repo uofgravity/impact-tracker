@@ -1,0 +1,22 @@
+id: detectability-of-an-orbital-angular-momentum-based-gravitational-wave-detector
+type: publication
+title: Detectability of an orbital-angular-momentum-based gravitational wave detector
+authors:
+- Wu, Haorong
+- Fan, Xilong
+group_authors:
+- id: xilong-fan
+created: '2026-10-20'
+tags:
+- physics.ins-det
+- astro-ph.HE
+- astro-ph.IM
+- gr-qc
+- physics.optics
+links:
+  inspire: '3221724'
+  homepage: https://arxiv.org/abs/2611.00085
+sources:
+- inspire_citations
+publication:
+  arxiv: '2611.00085'

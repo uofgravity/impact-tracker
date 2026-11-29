@@ -6,7 +6,7 @@ authors:
 created: '2026-09-23'
 tags: []
 links:
-  repo: https://github.com/uofgravity/gwcosmo
+  repo: https://github.com/gwcosmology/gwcosmo
   pypi: gwcosmo
 sources:
 - github_stats

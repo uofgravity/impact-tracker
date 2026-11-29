@@ -1,0 +1,8 @@
+# Outputs which scripts/discover_outputs.py should never propose.
+#
+# One identifier per entry, with a comment saying why if it isn't obvious:
+#   - inspire:1234567
+#   - arxiv:2301.00000
+#   - doi:10.5281/zenodo.1234567
+#   - repo:github.com/owner/name
+ignored: []

@@ -12,6 +12,8 @@ import sys
 import yaml
 from jsonschema import Draft7Validator
 
+from add_output import find_todos
+
 SCHEMA_PATH = "data/schema/output.schema.json"
 OUTPUTS_DIR = "data/outputs"
 OUTPUTS_GLOB = f"{OUTPUTS_DIR}/*.yaml"
@@ -72,6 +74,11 @@ def main():
                     f"{person_id!r}, which has no data/people/{person_id}.yaml"
                 )
                 ok = False
+
+        # A warning, not an error: a placeholder is worth chasing but
+        # shouldn't block unrelated pull requests.
+        for location, value in find_todos(doc):
+            print(f"::warning file={path}::{location}: unfilled placeholder {value!r}")
 
         output_id = doc.get("id")
         base_name = os.path.splitext(os.path.basename(path))[0]

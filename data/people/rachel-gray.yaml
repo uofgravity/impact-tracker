@@ -1,0 +1,8 @@
+id: rachel-gray
+name: Rachel Gray
+role: "Lecturer"
+status: current
+# joined: "YYYY-MM-DD"  # TODO: start date not known
+orcid: "0000-0002-5556-9873"
+links:
+  website: https://www.gla.ac.uk/schools/physics/staff/rachelgray/

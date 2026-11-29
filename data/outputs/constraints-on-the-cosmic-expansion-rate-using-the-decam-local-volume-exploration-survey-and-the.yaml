@@ -1,0 +1,28 @@
+id: constraints-on-the-cosmic-expansion-rate-using-the-decam-local-volume-exploration-survey-and-the
+type: publication
+title: Constraints on the Cosmic Expansion Rate Using the DECam Local Volume Exploration Survey and the
+  Fifth Gravitational Wave Transient Catalog
+authors:
+- MacBride, Sean Patrick
+- McMahon, Isaac
+- Laghi, Danny
+- Sánchez-Cid, David
+- Andrade-Oliveira, Felipe
+- Soares-Santos, Marcelle
+- Bilicki, Maciej
+- Ferraiuolo, Sarah
+- More, Surhud
+- Gray, Rachel
+- et al.
+group_authors:
+- id: rachel-gray
+created: '2026-10-19'
+tags:
+- astro-ph.CO
+links:
+  inspire: '3216341'
+  homepage: https://arxiv.org/abs/2610.25909
+sources:
+- inspire_citations
+publication:
+  arxiv: '2610.25909'

@@ -22,6 +22,11 @@ scripts/fetchers/      one module per metric/event source (GitHub,
                         Zenodo, NASA ADS, INSPIRE-HEP, Altmetric, PyPI)
 scripts/fetch_metrics.py   runs the fetchers for every output, appends
                             history, merges events
+scripts/discover_outputs.py   finds new outputs by group members (ORCID,
+                              INSPIRE-HEP, DataCite)
+scripts/update_publications.py   adds journal details to published preprints
+scripts/detect_group_authors.py  tags group members on tracked outputs
+data/discovery/ignored.yaml   outputs discovery should never propose
 scripts/validate_outputs.py   schema-validates data/outputs/*.yaml
 scripts/validate_people.py    schema-validates data/people/*.yaml
 
@@ -41,6 +46,12 @@ fetchers weekly and commits the new snapshots. A second workflow
 (`.github/workflows/deploy.yml`) then rebuilds and deploys the site to
 GitHub Pages. A third (`.github/workflows/validate.yml`) schema-validates
 any pull request that touches `data/outputs/`.
+
+Another (`.github/workflows/discover.yml`) searches weekly for new outputs
+and published versions of preprints, and opens a pull request with them
+&mdash; see [CONTRIBUTING.md](CONTRIBUTING.md#automatic-discovery). It needs
+**Allow GitHub Actions to create and approve pull requests** enabled under
+`Settings -> Actions -> General`.
 
 **Adding a new output does not require touching any code** &mdash; see
 [CONTRIBUTING.md](CONTRIBUTING.md).

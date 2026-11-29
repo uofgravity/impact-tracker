@@ -1,0 +1,19 @@
+id: measurement-of-neutrino-oscillation-parameters-at-juno-and-indication-of-the-neutrino-mass-ordering
+type: publication
+title: Measurement of Neutrino Oscillation Parameters at JUNO and Indication of the Neutrino Mass Ordering
+authors:
+- JUNO
+collaborations:
+- JUNO
+group_authors:
+- id: siong-heng
+created: '2026-09-29'
+tags:
+- hep-ex
+links:
+  inspire: '3209327'
+  homepage: https://arxiv.org/abs/2609.37895
+sources:
+- inspire_citations
+publication:
+  arxiv: '2609.37895'

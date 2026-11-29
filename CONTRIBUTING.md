@@ -3,6 +3,73 @@
 Add a new software project, publication, or dataset by opening a pull
 request that adds one YAML file. No code changes needed.
 
+Much of this happens automatically for anyone in `data/people/` with an
+ORCID &mdash; see [Automatic discovery](#automatic-discovery) first.
+
+## Automatic discovery
+
+`.github/workflows/discover.yml` runs every Wednesday (or on demand from
+the Actions tab). It updates published details, searches for new outputs,
+and opens a pull request with the results. Nothing reaches the dashboard
+until that pull request is merged.
+
+### What is searched
+
+Everyone with an `orcid` (or a `links.inspire` BAI) in `data/people/` is
+looked up in:
+
+| Source | Finds |
+|---|---|
+| INSPIRE-HEP | Papers, including collaboration papers |
+| DataCite | Datasets and software with a DOI, including Zenodo |
+| ORCID | Anything else with a DOI or arXiv id on their ORCID record |
+
+Only outputs dated between a person's `joined` date and a year after their
+`left` date count. Without a `joined` date there is no earliest date, so
+**everything they have published** up to then is collected. Software which
+only exists as a GitHub repository, with no DOI, needs adding by hand.
+
+Outputs already tracked are recognised by DOI, arXiv id, INSPIRE id, ADS
+bibcode, repository URL, or an identical title for the same type of output.
+New files get `group_authors` filled in (without CRediT roles), and
+collaboration outputs get a `collaborations` list.
+
+### Reviewing the pull request
+
+- Edit or delete files on the `bot/discover-outputs` branch as needed.
+- To reject an output permanently, delete its file **and** add its
+  identifier (shown in the pull request description) to
+  `data/discovery/ignored.yaml`. Otherwise it will be proposed again.
+- No new search runs while the pull request is open, so that your edits
+  are never overwritten.
+- The description also lists things that were found but not added, and
+  possible group authors to check (see
+  [Auto-detecting group authors](#auto-detecting-group-authors)).
+
+### Running it locally
+
+```bash
+python scripts/discover_outputs.py --dry-run
+python scripts/discover_outputs.py --person jane-smith --since 2025-01-01
+```
+
+The first search can find hundreds of outputs, mostly collaboration papers.
+Use `--since` (also an input when running the workflow by hand) to start
+smaller. Scheduled runs search each person's whole time in the group.
+
+## Published versions of preprints
+
+`scripts/update_publications.py` checks every publication which lacks a
+journal or journal DOI, and adds whatever is now available: journal, year,
+DOI, ADS bibcode (needs `ADS_TOKEN`), INSPIRE id, and the matching
+`sources`. arXiv DOIs and bibcodes are replaced by the published ones;
+other values you've entered, and the `id`, are left alone.
+
+```bash
+python scripts/update_publications.py --dry-run
+python scripts/update_publications.py --all   # also re-check complete records
+```
+
 ## The fast way: let the tool fill it in
 
 Instead of writing the YAML by hand, give `scripts/add_output.py` an
@@ -81,6 +148,7 @@ title: "Your Paper Title"
 authors:
   - "Last, F."
 created: "2023-01-15"     # submission or first-posted date
+# collaborations: [LIGO Scientific, Virgo]   # only for collaboration papers
 links:
   doi: 10.1000/your.doi
   ads: 2023ApJ...000....1A     # ADS bibcode, if you have one
@@ -166,7 +234,7 @@ joined: "2021-09-01"            # always quoted
 links:
   website: https://example.org/~jsmith   # optional
   github: https://github.com/jsmith      # optional
-  inspire: J.Smith.1                     # optional, INSPIRE-HEP author id/BAI
+  inspire: J.Smith.1                     # optional, INSPIRE-HEP author id/BAI (or a list)
 ```
 
 `status: former` requires a `left` date; `status: current` must not have
@@ -208,33 +276,49 @@ or a person who isn't in the roster yet.
 
 ## Auto-detecting group authors
 
-Typing out ids by hand doesn't scale, and INSPIRE-HEP/NASA ADS records
-keep the *full* author list (with per-author ORCID/INSPIRE BAI) even for
-a collaboration paper whose `authors` field we collapse to the
-collaboration name &mdash; so that full list can be matched against
-`data/people/*.yaml` automatically. An ORCID or INSPIRE BAI match is
-high-confidence (those ids are specific to one person); a match on name
-alone is not (surnames collide) and is always printed as `(unconfirmed)`
-for you to check before adding it. Neither tool below writes to
-`data/outputs/*.yaml` for you.
+```bash
+python scripts/detect_group_authors.py            # report only
+python scripts/detect_group_authors.py --write    # add confirmed matches
+python scripts/detect_group_authors.py --only gw150914-discovery
+```
 
-While scaffolding a new publication:
+Authors are taken from the full author list of each output's INSPIRE-HEP or
+NASA ADS record (even where `authors` is collapsed to a collaboration
+name), from DataCite or Crossref for outputs known only by DOI, and from
+GitHub logins in a software output's `authors`.
+
+| Match | Based on | Added by `--write` |
+|---|---|---|
+| Confirmed | ORCID, INSPIRE BAI, the author's linked INSPIRE profile, or GitHub login | Yes |
+| Unconfirmed | Name only | No &mdash; check and add by hand |
+
+A name match is dropped if the author's identifiers show it is someone
+else, and only outputs dated within a person's membership (plus a year
+after leaving) count (with no `joined` date, there is no earliest date). So for the best results, give everyone an `orcid` in
+`data/people/`, `links.github` if they write software, and accurate
+`joined`/`left` dates. The report suggests ORCIDs for people who lack one.
+
+INSPIRE sometimes splits one person's papers between several author
+profiles, only one of which has their ORCID. List the others so that both
+tagging and discovery include them (the report suggests candidates):
+
+```yaml
+links:
+  inspire: [J.Smith.3, J.Smith.7]
+```
+
+Better still, ask INSPIRE to merge the profiles.
+
+The weekly workflow runs this with `--write`, so new tags arrive in its
+pull request. CRediT `roles` and `detail` are still added by hand. Existing
+entries are never changed, but a removed confirmed match will be added
+again on the next run.
+
+To check a new publication while scaffolding it (suggestions only):
 
 ```bash
 python scripts/add_output.py publication --inspire 1421100 --detect-group-authors
 ```
-
-Against outputs already in the repo (checks every output with a
-`links.inspire`/`links.ads`, or just one with `--only <id>`):
-
-```bash
-python scripts/detect_group_authors.py
-python scripts/detect_group_authors.py --only gw150914-discovery
-```
-
-Both print candidate `id`/confidence/matched-name lines to copy into
-`group_authors` &mdash; add `roles`/`detail` by hand once you've confirmed
-the match.
 
 ## Validate locally (optional but recommended)
 

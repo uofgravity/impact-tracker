@@ -1,0 +1,24 @@
+id: nz-gravity-lisa-timevarying-logpsplines-study-v0-1-0-lisa-study-source-snapshot
+type: software
+title: 'nz-gravity/lisa_timevarying_logpsplines_study: v0.1.0 — LISA study source snapshot'
+description: Source release of the LISA time-varying log-P-spline study. This source archive does not
+  include the large LISA datasets or posterior artifacts, just the scripts used for the analysis.
+authors:
+- Vajpeyi, Avi
+- Mentasti, Giorgio
+- Burke, Ollie
+- Meyer, Renate
+- Maturana-Russel, Patricio
+- Baghi, Quentin
+group_authors:
+- id: ollie-burke
+created: '2026-10-01'
+tags: []
+links:
+  doi: 10.5281/zenodo.23076396
+  repo: https://github.com/nz-gravity/lisa_timevarying_logpsplines_study
+sources:
+- zenodo
+- altmetric
+- github_stats
+- github_releases

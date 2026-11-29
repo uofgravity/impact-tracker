@@ -1,0 +1,23 @@
+id: noisy-pipelines-ii-non-parametric-noise-inference-for-lisa
+type: publication
+title: 'Noisy pipelines II: Non-parametric Noise Inference for LISA'
+authors:
+- Hoy, Charlie
+- Bayley, Joseph
+- Burke, Ollie
+- Nuttall, Laura K.
+group_authors:
+- id: joe-bayley
+- id: ollie-burke
+created: '2026-11-02'
+tags:
+- gr-qc
+- astro-ph.HE
+- astro-ph.IM
+links:
+  inspire: '3222531'
+  homepage: https://arxiv.org/abs/2611.03911
+sources:
+- inspire_citations
+publication:
+  arxiv: '2611.03911'

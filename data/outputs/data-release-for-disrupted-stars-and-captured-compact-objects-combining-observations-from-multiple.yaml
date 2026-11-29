@@ -1,0 +1,27 @@
+id: data-release-for-disrupted-stars-and-captured-compact-objects-combining-observations-from-multiple
+type: dataset
+title: 'Data Release for "Disrupted stars and captured compact objects: Combining observations from multiple
+  messengers to infer the population of massive black holes"'
+description: 'Dataset accompanying the paper "Disrupted stars and captured compact objects: Combining
+  observations from multiple messengers to infer the population of massive black holes" (Singh, Broggi,
+  Berry & Volonteri). The paper combines extreme mass-ratio inspirals (EMRIs) detectable by LISA with
+  tidal disruption events (TDEs) observed by ZTF and LSST to infer properties of the massive black hole
+  population, using two-dimensional Fokker-Planck rates, a model of the MBH-host scaling relation, nucleation '
+authors:
+- Singh, Shashwat
+- Broggi, Luca
+- Berry, Christopher
+- Volonteri, Marta
+group_authors:
+- id: christopher-berry
+created: '2026-11-20'
+tags: []
+links:
+  doi: 10.5281/zenodo.24393290
+sources:
+- zenodo
+- altmetric
+dataset:
+  format: ZIP
+  size: 1.9 GB
+  repository: Zenodo

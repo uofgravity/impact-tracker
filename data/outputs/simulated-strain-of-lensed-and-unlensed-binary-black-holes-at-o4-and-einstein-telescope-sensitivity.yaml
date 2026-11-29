@@ -1,0 +1,36 @@
+id: simulated-strain-of-lensed-and-unlensed-binary-black-holes-at-o4-and-einstein-telescope-sensitivity
+type: dataset
+title: Simulated strain of lensed and unlensed binary black holes at O4 and Einstein Telescope sensitivity
+  for lensed-pair identification (PI-ResNet v3)
+description: 'Strain catalogues of the v3 analysis of the PI-ResNet study (ApJS manuscript AAS82367).
+  Populations drawn with ler 1.0.2 (GWTC-3 power-law-plus-peak binary black holes, merger rate to z =
+  10, elliptical power-law galaxy lenses with external shear; detection: two images at observed network
+  S/N 8). Waveforms IMRPhenomXPHM, injected into every detector of each configuration: ET = three ET-D
+  interferometers from 5 Hz; O4 = H1, L1 (O4 high) and V1 (AdV) from 20 Hz. Each event is stored as two
+  whitene'
+authors:
+- Zhang, Fan
+- Zhang, Qikai
+- Yang, Qiyuan
+- Huang, Jiaqing
+- Yuan, Yong
+- Fan, Xilong
+group_authors:
+- id: xilong-fan
+created: '2026-11-12'
+tags:
+- gravitational-wave lensing
+- strong lensing
+- simulation
+- Einstein Telescope
+- O4
+- binary black holes
+links:
+  doi: 10.5281/zenodo.24049602
+sources:
+- zenodo
+- altmetric
+dataset:
+  format: TAR
+  size: 17.7 GB
+  repository: Zenodo

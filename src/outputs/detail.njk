@@ -90,7 +90,7 @@ eleventyComputed:
   const evs = JSON.parse(document.getElementById("data-events").textContent);
   if (evs.length) {
     ImpactCharts.drawTimeline("#output-timeline", [
-      { id: "{{ output.id }}", label: "{{ output.title }}", events: evs },
+      { id: "{{ output.id }}", label: {{ output.title | dump | safe }}, events: evs },
     ]);
   }
 </script>

@@ -1,0 +1,30 @@
+id: observing-and-evading-quantum-back-action-on-a-kilogram-scale-oscillator
+type: publication
+title: Observing and evading quantum back-action on a kilogram-scale oscillator
+authors:
+- Kabagöz, Begüm
+- Oelker, Eric
+- Ganapathy, Dhruva
+- Mavalvala, Nergis
+- Sudhir, Vivishek
+- Bossilkov, Vladimir
+- Betzweiser, Joseph
+- Frolov, Valery V.
+- Effler, Anamaria
+- Mullavey, Adam
+- et al.
+group_authors:
+- id: alan-cumming
+created: '2026-09-16'
+tags:
+- quant-ph
+- gr-qc
+- physics.ins-det
+- physics.optics
+links:
+  inspire: '3204762'
+  homepage: https://arxiv.org/abs/2609.19317
+sources:
+- inspire_citations
+publication:
+  arxiv: '2609.19317'

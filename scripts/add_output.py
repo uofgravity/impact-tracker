@@ -27,13 +27,15 @@ import requests
 import yaml
 from jsonschema import Draft7Validator
 
+import identifiers
 import people_match
+import webapi
 
 OUTPUTS_DIR = "data/outputs"
 SCHEMA_PATH = "data/schema/output.schema.json"
 
 FIELD_ORDER = [
-    "id", "type", "title", "description", "authors", "group_authors", "created",
+    "id", "type", "title", "description", "authors", "collaborations", "group_authors", "created",
     "tags", "links", "sources", "software", "publication", "dataset",
 ]
 
@@ -129,7 +131,7 @@ def fetch_inspire(recid=None, doi=None, arxiv=None):
         f"arxiv/{arxiv}" if arxiv else None,
     ]):
         try:
-            r = requests.get(f"{INSPIRE_API}/{path}", timeout=30)
+            r = webapi.get(f"{INSPIRE_API}/{path}", timeout=30)
             if r.status_code == 404:
                 continue
             r.raise_for_status()
@@ -145,6 +147,34 @@ def _normalize_date(value):
     parts = value.split("-")
     parts += ["01"] * (3 - len(parts))
     return "-".join(parts)
+
+
+def inspire_date(metadata):
+    """Search results carry `earliest_date`; single-record lookups don't, so
+    fall back to the dates they do have."""
+    imprints = metadata.get("imprints") or [{}]
+    return _normalize_date(
+        metadata.get("earliest_date")
+        or metadata.get("preprint_date")
+        or imprints[0].get("date")
+        or metadata.get("legacy_creation_date")
+    )
+
+
+def inspire_dois(metadata):
+    """DOIs of the paper itself, published version first. INSPIRE also lists
+    DOIs of associated data releases, which identify something else."""
+    dois = [d for d in metadata.get("dois") or [] if d.get("material") != "data"]
+    dois.sort(key=lambda d: {"publication": 0, None: 1}.get(d.get("material"), 2))
+    return list(dict.fromkeys(d["value"] for d in dois))
+
+
+def inspire_publication(metadata):
+    """The publication_info entry for the journal version, if there is one
+    (rather than a conference listing or an erratum)."""
+    entries = [p for p in metadata.get("publication_info") or [] if p.get("journal_title")]
+    entries.sort(key=lambda p: p.get("material") not in (None, "publication"))
+    return entries[0] if entries else {}
 
 
 def _inspire_authors(metadata):
@@ -166,19 +196,23 @@ def parse_inspire(metadata):
     fields = {}
     titles = metadata.get("titles") or []
     if titles:
-        fields["title"] = titles[0]["title"]
+        fields["title"] = identifiers.clean_text(titles[0]["title"])
+
+    collaborations = [c["value"] for c in metadata.get("collaborations") or []]
+    if collaborations:
+        fields["collaborations"] = collaborations
 
     authors = _inspire_authors(metadata)
     if authors:
         fields["authors"] = authors
 
-    created = _normalize_date(metadata.get("earliest_date"))
+    created = inspire_date(metadata)
     if created:
         fields["created"] = created
 
-    dois = metadata.get("dois") or []
+    dois = inspire_dois(metadata)
     if dois:
-        fields["doi"] = dois[0]["value"]
+        fields["doi"] = dois[0]
 
     arxiv_eprints = metadata.get("arxiv_eprints") or []
     if arxiv_eprints:
@@ -189,14 +223,11 @@ def parse_inspire(metadata):
         if identifier.get("schema", "").upper() == "ADS":
             fields["ads"] = identifier["value"]
 
-    pub_info = metadata.get("publication_info") or []
+    pub_info = inspire_publication(metadata)
     if pub_info:
-        journal = pub_info[0].get("journal_title")
-        if journal:
-            fields["journal"] = journal
-        year = pub_info[0].get("year")
-        if year:
-            fields["year"] = year
+        fields["journal"] = pub_info["journal_title"]
+        if pub_info.get("year"):
+            fields["year"] = pub_info["year"]
 
     control_number = metadata.get("control_number")
     if control_number:
@@ -213,7 +244,7 @@ def fetch_ads(bibcode):
         print("warning: ADS_TOKEN not set, skipping ADS lookup", file=sys.stderr)
         return None
     try:
-        r = requests.get(
+        r = webapi.get(
             "https://api.adsabs.harvard.edu/v1/search/query",
             params={"q": f"bibcode:{bibcode}", "fl": "title,author,doi,pubdate,year,orcid_pub"},
             headers={"Authorization": f"Bearer {token}"},
@@ -244,6 +275,43 @@ def parse_ads(doc):
     return fields
 
 
+def publication_record(fields, output_id, group_authors=None):
+    """A data/outputs record from parsed lookup fields. Anything required but
+    missing is left as a TODO placeholder for find_todos to report."""
+    links = {k: v for k, v in fields.items() if k in ("doi", "ads", "inspire")}
+    if fields.get("arxiv"):
+        links["homepage"] = f"https://arxiv.org/abs/{fields['arxiv']}"
+
+    sources = []
+    if links.get("ads"):
+        sources.append("ads_citations")
+    if links.get("inspire"):
+        sources.append("inspire_citations")
+    if links.get("doi"):
+        sources.append("altmetric")
+
+    record = {
+        "id": output_id,
+        "type": "publication",
+        "title": fields.get("title") or "TODO: title",
+        "authors": fields.get("authors") or ["TODO: authors"],
+        "collaborations": fields.get("collaborations"),
+        "group_authors": group_authors or None,
+        "created": fields.get("created") or "TODO: YYYY-MM-DD",
+        "tags": fields.get("tags", []),
+        "links": links,
+        "sources": sources,
+        "publication": {
+            k: v for k, v in {
+                "journal": fields.get("journal"),
+                "arxiv": fields.get("arxiv"),
+                "year": fields.get("year"),
+            }.items() if v is not None
+        } or None,
+    }
+    return {k: v for k, v in record.items() if v is not None}
+
+
 def cmd_publication(args):
     inspire_meta = None
     if args.inspire or args.doi or args.arxiv:
@@ -268,38 +336,7 @@ def cmd_publication(args):
 
     title = fields.get("title", "TODO: title")
     output_id = args.id or slugify(title) or "TODO-id"
-
-    links = {k: v for k, v in fields.items() if k in ("doi", "ads", "inspire")}
-    if fields.get("arxiv"):
-        links["homepage"] = f"https://arxiv.org/abs/{fields['arxiv']}"
-
-    sources = []
-    if links.get("ads"):
-        sources.append("ads_citations")
-    if links.get("inspire"):
-        sources.append("inspire_citations")
-    if links.get("doi"):
-        sources.append("altmetric")
-
-    record = {
-        "id": output_id,
-        "type": "publication",
-        "title": title,
-        "authors": fields.get("authors") or ["TODO: authors"],
-        "group_authors": parse_group_authors(args.group_authors) or None,
-        "created": fields.get("created") or "TODO: YYYY-MM-DD",
-        "tags": fields.get("tags", []),
-        "links": links,
-        "sources": sources,
-        "publication": {
-            k: v for k, v in {
-                "journal": fields.get("journal"),
-                "arxiv": fields.get("arxiv"),
-                "year": fields.get("year"),
-            }.items() if v is not None
-        } or None,
-    }
-    record = {k: v for k, v in record.items() if v is not None}
+    record = publication_record(fields, output_id, parse_group_authors(args.group_authors))
 
     if args.detect_group_authors:
         identities = []
@@ -341,12 +378,11 @@ def _human_size(total_bytes):
         size /= 1024
 
 
-def cmd_dataset(args):
-    record_json = fetch_zenodo(args.zenodo)
+def zenodo_dataset_record(record_json, output_id=None, doi=None):
     metadata = record_json.get("metadata", {})
 
     title = metadata.get("title", "TODO: title")
-    output_id = args.id or slugify(title) or "TODO-id"
+    output_id = output_id or slugify(title) or "TODO-id"
 
     creators = metadata.get("creators") or []
     authors = [c["name"] for c in creators if c.get("name")] or ["TODO: authors"]
@@ -363,7 +399,7 @@ def cmd_dataset(args):
     fmt = max(size_by_extension, key=size_by_extension.get) if size_by_extension else "TODO: format"
     total_size = sum(f.get("size", 0) for f in files)
 
-    doi = record_json.get("doi") or args.zenodo
+    doi = doi or record_json.get("doi")
 
     record = {
         "id": output_id,
@@ -381,8 +417,14 @@ def cmd_dataset(args):
             "repository": "Zenodo",
         },
     }
-    record = {k: v for k, v in record.items() if v is not None}
-    write_output(output_id, record, args.force)
+    return {k: v for k, v in record.items() if v is not None}
+
+
+def cmd_dataset(args):
+    record_json = fetch_zenodo(args.zenodo)
+    doi = record_json.get("doi") or args.zenodo
+    record = zenodo_dataset_record(record_json, args.id, doi)
+    write_output(record["id"], record, args.force)
 
 
 # --- GitHub -----------------------------------------------------------

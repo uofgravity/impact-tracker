@@ -1,0 +1,29 @@
+id: can-we-constrain-the-binary-neutron-star-merger-time-from-kilonova-light-curves
+type: publication
+title: Can we constrain the binary neutron star merger time from kilonova light curves?
+authors:
+- Jamsin, Noah
+- Pillas, Marion
+- Ristić, Marko
+- Datrier, Laurence E.H.
+- Brethauer, Daniel
+- Ascenzi, Stefano
+- Bulla, Mattia
+- Patricelli, Barbara
+- Piranomonte, Silvia
+- Rose, Henrik
+- et al.
+group_authors:
+- id: laurence-datrier
+created: '2026-10-20'
+tags:
+- astro-ph.HE
+- astro-ph.CO
+- gr-qc
+links:
+  inspire: '3217297'
+  homepage: https://arxiv.org/abs/2610.28775
+sources:
+- inspire_citations
+publication:
+  arxiv: '2610.28775'

@@ -1,0 +1,36 @@
+id: data-release-for-paper-the-g347-3-0-5-outlier-from-o3-a-follow-up-case-study-for-continuous
+type: dataset
+title: 'Data release for paper "The G347.3−0.5 outlier from O3: a follow-up case study for continuous
+  gravitational-wave candidate"'
+description: 'This record collect the data release for the paper "The G347.3−0.5 outlier from O3: a follow-up
+  case study for continuous gravitational-wave candidate" available at: https://arxiv.org/abs/2608.07662.
+  In detail, this release consists of: pyfstat_prior_configurations.json: a dictionary of dictionaries
+  for PyFstat configurations with different datasets, prior choices, and sampler settings presented in
+  the paper. The top-level dictionary keys encode the run from which the data were taken, the instru'
+authors:
+- Mirasola, Lorenzo
+- Amicucci, Francesco
+- Carrió Thomás, Marta
+- Cheung, Damon H. T.
+- Ferrer Martinez, Maria Antonia
+- Goetz, Evan
+- Keitel, David
+- Knee, Alan Matthew
+- Leaci, Paola
+- Palomba, Cristiano
+- et al.
+group_authors:
+- id: graham-woan
+created: '2026-10-16'
+tags:
+- Gravitational waves
+- Neutron stars
+links:
+  doi: 10.5281/zenodo.23420282
+sources:
+- zenodo
+- altmetric
+dataset:
+  format: NPZ
+  size: 155.0 KB
+  repository: Zenodo

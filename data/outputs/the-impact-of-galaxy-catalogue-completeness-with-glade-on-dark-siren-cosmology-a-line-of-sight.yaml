@@ -1,0 +1,22 @@
+id: the-impact-of-galaxy-catalogue-completeness-with-glade-on-dark-siren-cosmology-a-line-of-sight
+type: publication
+title: 'The Impact of Galaxy Catalogue Completeness with GLADE+ on Dark Siren Cosmology: A Line-of-Sight
+  Prior Analysis of GWTC-3 Events'
+authors:
+- Rivera, Juan Esteban
+- Romano, Antonio Enea
+- Gray, Rachel
+- Vallejo-Peña, Sergio
+- Sturani, Riccardo
+group_authors:
+- id: rachel-gray
+created: '2026-10-06'
+tags:
+- astro-ph.CO
+links:
+  inspire: '3212477'
+  homepage: https://arxiv.org/abs/2610.09131
+sources:
+- inspire_citations
+publication:
+  arxiv: '2610.09131'

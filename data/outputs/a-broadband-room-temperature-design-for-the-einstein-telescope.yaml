@@ -1,0 +1,29 @@
+id: a-broadband-room-temperature-design-for-the-einstein-telescope
+type: publication
+title: A Broadband Room-Temperature Design for the Einstein Telescope
+authors:
+- Zhang, Teng
+- Ubhi, Amit Singh
+- Yang, Huan
+- Cumming, Alan V.
+- Barton, Mark
+- Bell, Angus
+- Bergamin, Fabio
+- Bruno, Giacomo
+- Dooley, Katherine L.
+- Eichholz, Johannes
+- et al.
+group_authors:
+- id: jim-hough
+created: '2026-10-21'
+tags:
+- gr-qc
+- astro-ph.IM
+- physics.ins-det
+links:
+  inspire: '3217430'
+  homepage: https://arxiv.org/abs/2610.29863
+sources:
+- inspire_citations
+publication:
+  arxiv: '2610.29863'

@@ -1,0 +1,33 @@
+id: lisa-time-varying-psd-study-simulation-data-and-posterior-results
+type: dataset
+title: 'LISA time-varying PSD study: simulation data and posterior results'
+description: 'Simulation data and posterior results for the LISA time-varying PSD study: raw time series,
+  continuous and gapped analysis datasets, and Hagn, Horb and Hpara fits. The accompanying Jupyter notebook
+  demonstrates loading the files, plotting WDM power and median posterior surfaces, and comparing PSD
+  slices with simulated truth.'
+authors:
+- Vajpeyi, Avi
+- Mentasti, Giorgio
+- Burke, Ollie
+- Meyer, Renate
+- Maturana-Russel, Patricio
+- Baghi, Quentin
+group_authors:
+- id: ollie-burke
+created: '2026-10-02'
+tags:
+- gravitational waves
+- LISA
+- spectral density
+- Bayesian statistics
+- P-splines
+- time-varying PSD
+links:
+  doi: 10.5281/zenodo.23092877
+sources:
+- zenodo
+- altmetric
+dataset:
+  format: H5
+  size: 5.6 GB
+  repository: Zenodo

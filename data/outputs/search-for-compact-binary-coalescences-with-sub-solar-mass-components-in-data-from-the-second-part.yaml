@@ -1,0 +1,28 @@
+id: search-for-compact-binary-coalescences-with-sub-solar-mass-components-in-data-from-the-second-part
+type: publication
+title: Search for Compact Binary Coalescences with Sub-solar Mass Components in Data from the Second Part
+  of LIGO-Virgo-KAGRA's Fourth Observing Run
+authors:
+- LIGO Scientific and VIRGO and KAGRA
+collaborations:
+- LIGO Scientific
+- VIRGO
+- KAGRA
+group_authors:
+- id: giles-hammond
+- id: iain-martin
+- id: joe-bayley
+- id: john-veitch
+- id: martin-hendry
+- id: siong-heng
+created: '2026-10-14'
+tags:
+- gr-qc
+- astro-ph.HE
+links:
+  inspire: '3215238'
+  homepage: https://arxiv.org/abs/2610.20276
+sources:
+- inspire_citations
+publication:
+  arxiv: '2610.20276'

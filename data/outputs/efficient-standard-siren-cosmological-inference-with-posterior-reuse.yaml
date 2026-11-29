@@ -1,0 +1,23 @@
+id: efficient-standard-siren-cosmological-inference-with-posterior-reuse
+type: publication
+title: Efficient Standard Siren Cosmological Inference with Posterior Reuse
+authors:
+- Papadopoulos, Alexander
+- Williams, Michael J.
+- Chapman-Bird, Christian E.A.
+- Gray, Rachel
+- Messenger, Christopher
+group_authors:
+- id: chris-messenger
+created: '2026-11-12'
+tags:
+- astro-ph.CO
+- astro-ph.HE
+- gr-qc
+links:
+  inspire: '3228163'
+  homepage: https://arxiv.org/abs/2611.16697
+sources:
+- inspire_citations
+publication:
+  arxiv: '2611.16697'

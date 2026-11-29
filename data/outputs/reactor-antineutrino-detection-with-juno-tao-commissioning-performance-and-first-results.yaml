@@ -1,0 +1,19 @@
+id: reactor-antineutrino-detection-with-juno-tao-commissioning-performance-and-first-results
+type: publication
+title: 'Reactor Antineutrino Detection with JUNO-TAO: Commissioning Performance and First Results'
+authors:
+- JUNO
+collaborations:
+- JUNO
+group_authors:
+- id: siong-heng
+created: '2026-10-16'
+tags:
+- hep-ex
+links:
+  inspire: '3215920'
+  homepage: https://arxiv.org/abs/2610.23331
+sources:
+- inspire_citations
+publication:
+  arxiv: '2610.23331'

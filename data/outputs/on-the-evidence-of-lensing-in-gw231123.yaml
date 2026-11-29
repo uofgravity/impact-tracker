@@ -1,0 +1,28 @@
+id: on-the-evidence-of-lensing-in-gw231123
+type: publication
+title: On the evidence of lensing in GW231123
+authors:
+- Liu, Anna
+- Wright, Mick
+- Heynen, Jef
+- Seo, Eungwang
+- Wong, Isaac C.F.
+- Hegde, Disha
+- Uronen, Laura E.
+- Narola, Harsh
+- Van Den Broeck, Chris
+- Hendry, Martin
+- et al.
+group_authors:
+- id: martin-hendry
+created: '2026-11-23'
+tags:
+- gr-qc
+- astro-ph.HE
+links:
+  inspire: '3233440'
+  homepage: https://arxiv.org/abs/2611.31389
+sources:
+- inspire_citations
+publication:
+  arxiv: '2611.31389'

@@ -1,0 +1,22 @@
+id: lurkers-at-the-threshold-gwtc-4-0-s-near-threshold-candidates-pe-posterior-samples-release
+type: dataset
+title: 'Lurkers at the Threshold: GWTC-4.0''s Near-threshold candidates [PE posterior samples release]'
+authors:
+- Williams, Daniel
+- Williams, Michael
+group_authors:
+- id: daniel-williams
+created: '2026-10-27'
+tags:
+- gravitational waves
+- parameter estimation
+- posterior samples
+links:
+  doi: 10.5281/zenodo.23689053
+sources:
+- zenodo
+- altmetric
+dataset:
+  format: H5
+  size: 340.7 MB
+  repository: Zenodo

@@ -1,0 +1,24 @@
+id: toward-solving-the-galactic-foreground-problem-in-gravitational-wave-astronomy-with-machine-learning
+type: publication
+title: Toward Solving the Galactic Foreground Problem in Gravitational-Wave Astronomy with Machine Learning
+authors:
+- Liang, Bo
+- Deng, Jinwen
+- Du, Minghui
+- Song, Hanlin
+- Fan, Xilong
+- Xu, Peng
+- Luo, Ziren
+- Shao, Lijing
+group_authors:
+- id: xilong-fan
+created: '2026-11-24'
+tags:
+- gr-qc
+links:
+  inspire: '3233627'
+  homepage: https://arxiv.org/abs/2611.32800
+sources:
+- inspire_citations
+publication:
+  arxiv: '2611.32800'

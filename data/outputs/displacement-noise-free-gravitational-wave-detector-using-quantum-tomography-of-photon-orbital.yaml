@@ -1,0 +1,24 @@
+id: displacement-noise-free-gravitational-wave-detector-using-quantum-tomography-of-photon-orbital
+type: publication
+title: Displacement-noise-free gravitational-wave detector using quantum tomography of photon orbital
+  angular momentum states
+authors:
+- Wu, Haorong
+- Fan, Xilong
+- Chen, Lixiang
+group_authors:
+- id: xilong-fan
+created: '2026-10-15'
+tags:
+- gr-qc
+- astro-ph.IM
+- physics.ins-det
+- physics.optics
+- quant-ph
+links:
+  inspire: '3215538'
+  homepage: https://arxiv.org/abs/2610.21112
+sources:
+- inspire_citations
+publication:
+  arxiv: '2610.21112'

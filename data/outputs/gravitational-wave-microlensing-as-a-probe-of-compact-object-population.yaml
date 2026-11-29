@@ -1,0 +1,21 @@
+id: gravitational-wave-microlensing-as-a-probe-of-compact-object-population
+type: publication
+title: Gravitational-Wave Microlensing as a Probe of Compact Object Population
+authors:
+- Seo, Eungwang
+- Ezquiaga, Jose María
+- Hendry, Martin
+group_authors:
+- id: martin-hendry
+created: '2026-11-04'
+tags:
+- astro-ph.CO
+- gr-qc
+- physics.data-an
+links:
+  inspire: '3222970'
+  homepage: https://arxiv.org/abs/2611.05947
+sources:
+- inspire_citations
+publication:
+  arxiv: '2611.05947'

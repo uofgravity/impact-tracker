@@ -21,6 +21,12 @@
       "items": { "type": "string" },
       "minItems": 1
     },
+    "collaborations": {
+      "type": "array",
+      "description": "Collaborations this output was published by. Present only on collaboration outputs.",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
     "group_authors": {
       "type": "array",
       "description": "Group members (data/people/<id>.yaml) who are authors on this output, and what they contributed. Use this to name individual group members on a large-collaboration paper (e.g. LVK) whose 'authors' field is just the collaboration name, and/or to record CRediT roles for any output.",
