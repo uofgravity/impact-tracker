@@ -1,0 +1,17 @@
+id: lurkers-at-the-threshold-gwtc-4-0-s-near-threshold-events
+type: publication
+title: 'Lurkers at the Threshold: GWTC-4.0''s near-threshold events'
+authors:
+- Williams, Daniel
+- Williams, Michael
+created: '2026-11'
+tags:
+- gr-qc
+- astro-ph.HE
+links:
+  inspire: '3228172'
+  homepage: https://arxiv.org/abs/2611.16985
+sources:
+- inspire_citations
+publication:
+  arxiv: '2611.16985'
