@@ -8,3 +8,8 @@
 {"date": "2026-12-07", "metric": "github_stars", "value": 85}
 {"date": "2026-12-07", "metric": "github_forks", "value": 55}
 {"date": "2026-12-07", "metric": "github_open_issues", "value": 15}
+{"date": "2026-12-15", "metric": "zenodo_downloads", "value": 404}
+{"date": "2026-12-15", "metric": "zenodo_views", "value": 2711}
+{"date": "2026-12-15", "metric": "github_stars", "value": 85}
+{"date": "2026-12-15", "metric": "github_forks", "value": 54}
+{"date": "2026-12-15", "metric": "github_open_issues", "value": 4}
