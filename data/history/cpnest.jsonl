@@ -55,3 +55,7 @@
 {"date": "2026-12-15", "metric": "github_stars", "value": 30}
 {"date": "2026-12-15", "metric": "github_forks", "value": 24}
 {"date": "2026-12-15", "metric": "github_open_issues", "value": 10}
+{"date": "2026-12-21", "metric": "github_stars", "value": 30}
+{"date": "2026-12-21", "metric": "github_forks", "value": 24}
+{"date": "2026-12-21", "metric": "github_open_issues", "value": 10}
+{"date": "2026-12-21", "metric": "pypi_downloads_month", "value": 3804}
